@@ -1,8 +1,9 @@
 body {
-  background-color: #F06292;
-  font-family: 'Courier New', Courier, monospace;
+  background-color: var(--color-bg, #0b1020);
+  font-family: var(--font-family, 'Courier New', Courier, monospace);
   margin: 0;
   padding: 0;
+  color: var(--color-text, #e8eaf6);
 }
 
 #container {
@@ -11,6 +12,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  /* soft pink gradient to enhance Valentine's vibe */
+  background: linear-gradient(135deg, #ffd6e6 0%, var(--color-bg) 60%, #fff5f7 100%);
 }
 
 #card {
@@ -23,10 +26,12 @@ body {
   gap: 3px;
   height: 70vh;
   width: 70vw;
-  background-color: #FFFFFF;
-  color: #f06292;
+  background-color: var(--color-surface, #fff5fb);
+  color: var(--color-text, #2b1d32);
   padding: 10px;
-  border-radius: 15px;
+  border-radius: var(--radius-md, 12px);
+  /* Emphasize shadow for stronger card presence */
+  box-shadow: 0 20px 60px rgba(0,0,0,.28), 0 6px 20px rgba(0,0,0,.12);
 }
 
 #message {
@@ -35,6 +40,7 @@ body {
   justify-content: center;
   align-items: center;
   font-size: 3em;
+  color: var(--color-primary, #e91e63);/* dark enough for light card */
   text-align: center;
 }
 
@@ -43,8 +49,11 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 500px;
+  gap: 1rem;
   position: relative; 
+  /* subtle motion on mount */
+  transform: translateY(0);
+  transition: transform 320ms var(--easing, cubic-bezier(.22,.61,.36,1));
 }
 
 #buttons > button {
@@ -52,20 +61,36 @@ body {
   cursor: pointer;
   font-size: 1.5em;
   padding: 20px 50px;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
 }
 
+/* Emphasized Yes button (filled pink) */
 #yesBtn {
+  background-color: var(--color-primary, #e91e63);
+  color: #fff;
   border: none;
-  background-color: #FF4081;
-  color: #FFFFFF;
 }
 
+/* Hover animation for Yes button (distinct from No) */
+#yesBtn:hover {
+  transform: translateY(-4px);
+  background-color: #d61a58;
+  box-shadow: 0 6px 20px rgba(230,62,92,.25);
+}
+
+/* Outlined No button (pink outline, transparent fill) */
 #noBtn {
-  color: 
-#FF4081;
-  background-color: 
-#FFFFFF;
-  border: 2px solid 
-#FF4081;
+  color: #e91e63;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary, #e91e63);
 }
 
+/* Hover animation for No button - stronger visual feedback (only on hover-capable devices) */
+@media (hover: hover) and (pointer: fine) {
+  #noBtn:hover {
+    transform: translateY(-6px) scale(1.05);
+    background-color: rgba(233, 30, 99, 0.12);
+    border-color: rgba(233, 30, 99, 0.95);
+    box-shadow: 0 8px 20px rgba(233, 30, 99, .25);
+  }
+}

@@ -1,0 +1,15 @@
+/* Motion primitives for UI kit */
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Utility animation classes */
+.kf-fade-in { animation: fadeIn var(--duration-fast) var(--easing) both; }
+.kf-fade-out { animation: fadeOut var(--duration-fast) var(--easing) both; }
+.kf-slide-up { animation: slideUp var(--duration-fast) var(--easing) both; }
+.kf-skeleton { background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.04) 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+
+/* Focus ring helper for accessibility */
+.focus-ring:focus { outline: 2px solid #88a; outline-offset: 2px; }

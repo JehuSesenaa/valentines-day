@@ -1,0 +1,71 @@
+body {
+  background-color: #F06292;
+  font-family: 'Courier New', Courier, monospace;
+  margin: 0;
+  padding: 0;
+}
+
+#container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#card {
+  margin: auto;
+  display: grid;
+  grid-template-areas: 
+    "message message"
+    "buttons buttons";
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  height: 70vh;
+  width: 70vw;
+  background-color: #FFFFFF;
+  color: #f06292;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+#message {
+  grid-area: message;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3em;
+  text-align: center;
+}
+
+#buttons {
+  grid-area: buttons;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 500px;
+  position: relative; 
+}
+
+#buttons > button {
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 1.5em;
+  padding: 20px 50px;
+}
+
+#yesBtn {
+  border: none;
+  background-color: #FF4081;
+  color: #FFFFFF;
+}
+
+#noBtn {
+  color: 
+#FF4081;
+  background-color: 
+#FFFFFF;
+  border: 2px solid 
+#FF4081;
+}
+
